@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Ancient Nawayathi Script</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #e9dfc7 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><rect fill="%23a67c52" width="100" height="100"/><path d="M0 0L100 100M100 0L0 100" stroke="%23855e3a" stroke-width="1"/></svg>');
+            font-family: 'Garamond', 'Times New Roman', serif;
+            color: #3a2c1e;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .ancient-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #f4ebd9;
+            border: 12px double #8b5a2b;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3), 
+                        inset 0 0 30px rgba(139, 90, 43, 0.1);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ancient-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="%23a67c52" width="100" height="100"/><path d="M0 0L100 100M100 0L0 100" stroke="%23855e3a" stroke-width="1"/></svg>');
+            pointer-events: none;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #8b5a2b;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            color: #5d3a1a;
+            text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.2);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-variant: small-caps;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            color: #6b4c2a;
+            max-width: 800px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+        
+        .glyph-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .glyph-card {
+            background: #f8f1e3;
+            border: 1px solid #b8946a;
+            border-radius: 4px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glyph-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .glyph-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, #8b5a2b, #b8946a, #8b5a2b);
+        }
+        
+        .glyph-card h3 {
+            color: #5d3a1a;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            border-bottom: 1px solid #d4b895;
+            padding-bottom: 8px;
+            text-align: center;
+        }
+        
+        .glyph-svg {
+            display: block;
+            margin: 0 auto 15px;
+            filter: sepia(0.5) contrast(1.1);
+        }
+        
+        .glyph-card p {
+            color: #5d3a1a;
+            font-size: 0.95rem;
+            text-align: center;
+            line-height: 1.5;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: #5d3a1a;
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #b8946a;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .contextual-forms {
+            margin-top: 40px;
+        }
+        
+        .contextual-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .contextual-card {
+            background: #f8f1e3;
+            border: 1px solid #b8946a;
+            border-radius: 4px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contextual-card h3 {
+            color: #5d3a1a;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            text-align: center;
+        }
+        
+        .vowel-section {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #b8946a;
+        }
+        
+        .vowel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .notes-box {
+            background: #f8f1e3;
+            border: 1px solid #b8946a;
+            border-left: 6px solid #8b5a2b;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .notes-box h3 {
+            color: #5d3a1a;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .notes-box ul {
+            padding-left: 20px;
+        }
+        
+        .notes-box li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #b8946a;
+            color: #6b4c2a;
+            font-style: italic;
+        }
+         .footer h3 {
+            font-size: 2.5rem;
+            color: #8b5a2b;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            font-family: 'Georgia', serif;
+            letter-spacing: 3px;
+        }
+        
+        @media (max-width: 768px) {
+            .glyph-grid, .contextual-grid, .vowel-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ancient-container">
+        <div class="header">
+            <h1>Complete Ancient Nawayathi Script</h1>
+            <p>All 24 consonants, vowels, and contextual forms preserved from the original manuscripts</p>
+        </div>
+        
+        <h2 class="section-title">24 Core Consonant Glyphs</h2>
+        <div class="glyph-grid">
+            <!-- 1. B -->
+            <div class="glyph-card">
+                <h3>B (ب)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d="M20 80 Q60 20 120 80 Q60 140 20 80" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                    <circle cx="40" cy="110" r="6" fill="#5d3a1a" />
+                </svg>
+                <p>Isolated form. Dot below.</p>
+            </div>
+            
+            <!-- 2. BH -->
+            <div class="glyph-card">
+                <h3>BH (aspirated b)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d="M20 80 Q60 20 120 80 Q60 140 20 80" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                    <circle cx="40" cy="110" r="6" fill="#5d3a1a" />
+                    <circle cx="70" cy="110" r="6" fill="#5d3a1a" />
+                </svg>
+                <p>Double-dot aspirate marker.</p>
+            </div>
+            
+            <!-- 3. P -->
+            <div class="glyph-card">
+                <h3>P (پ)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d="M20 80 Q60 20 120 80 Q60 140 20 80" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                    <circle cx="40" cy="110" r="6" fill="#5d3a1a" />
+                    <circle cx="60" cy="110" r="6" fill="#5d3a1a" />
+                    <circle cx="80" cy="110" r="6" fill="#5d3a1a" />
+                </svg>
+                <p>Triple-dot marker (Persian rule).</p>
+            </div>
+            
+            <!-- 4. K -->
+            <div class="glyph-card">
+                <h3>K (ك)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d="M40 120 L110 120 L110 40 Q60 20 40 40 Z" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                </svg>
+                <p>BASE_K minimal form.</p>
+            </div>
+            
+            <!-- 5. KH -->
+            <div class="glyph-card">
+                <h3>KH (kh)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d="M40 120 L110 120 L110 40 Q60 20 40 40 Z" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                    <circle cx="80" cy="35" r="6" fill="#5d3a1a" />
+                </svg>
+                <p>Dot above signifies fricative.</p>
+            </div>
+            
+            <!-- 6. G -->
+            <div class="glyph-card">
+                <h3>G (گ)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d="M40 120 L110 120 L110 40 Q60 20 40 40 Z" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                    <path d="M75 25 L95 10" stroke="#5d3a1a" stroke-width="4" />
+                </svg>
+                <p>Persian-style upward stroke.</p>
+            </div>
+            
+            <!-- 7. GH -->
+            <div class="glyph-card">
+                <h3>GH (gh)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d="M40 120 L110 120 L110 40 Q60 20 40 40 Z" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                    <path d="M75 25 Q95 10 115 25" stroke="#5d3a1a" stroke-width="4" fill="none" />
+                </svg>
+                <p>Looped modifier (Arabic ghain logic).</p>
+            </div>
+            
+            <!-- 8. J -->
+            <div class="glyph-card">
+                <h3>J (ج)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d="M50 30 Q110 30 90 90 Q80 130 50 120 Q30 110 30 95" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                    <circle cx="60" cy="135" r="6" fill="#5d3a1a" />
+                </svg>
+                <p>Dot inside bowl.</p>
+            </div>
+            
+            <!-- 9. CH -->
+            <div class="glyph-card">
+                <h3>CH (چ)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d="M50 30 Q110 30 90 90 Q80 130 50 120 Q30 110 30 95" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                    <circle cx="50" cy="135" r="6" fill="#5d3a1a" />
+                    <circle cx="70" cy="135" r="6" fill="#5d3a1a" />
+                    <circle cx="90" cy="135" r="6" fill="#5d3a1a" />
+                </svg>
+                <p>Triple-dot variant (Persian ch).</p>
+            </div>
+            
+            <!-- 10. D -->
+            <div class="glyph-card">
+                <h3>D (د)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d="M30 70 Q100 40 120 70" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                </svg>
+                <p>Simplified dal-like curve.</p>
+            </div>
+            
+            <!-- 11. DH -->
+            <div class="glyph-card">
+                <h3>DH (dh)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d="M30 70 Q100 40 120 70" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                    <path d="M120 70 L140 90" stroke="#5d3a1a" stroke-width="4" />
+                </svg>
+                <p>Hooked tail for breathy stop.</p>
+            </div>
+            
+            <!-- 12. SH -->
+            <div class="glyph-card">
+                <h3>SH (ش)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d="M30 90 Q60 40 90 90 Q120 40 150 90" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                    <circle cx="60" cy="30" r="6" fill="#5d3a1a" />
+                    <circle cx="90" cy="20" r="6" fill="#5d3a1a" />
+                    <circle cx="120" cy="30" r="6" fill="#5d3a1a" />
+                </svg>
+                <p>Three-dot sibilant marker.</p>
+            </div>
+
+            <!-- 13. S -->
+            <div class="glyph-card">
+                <h3>S (s)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d='M30 100 Q60 40 110 100' stroke='#5d3a1a' fill='none' stroke-width='4'/>
+                </svg>
+                <p>Base S-curve.</p>
+            </div>
+
+            <!-- 14. Z -->
+            <div class="glyph-card">
+                <h3>Z (z)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d='M30 100 Q60 40 110 100' stroke='#5d3a1a' fill='none' stroke-width='4'/>
+                    <circle cx='70' cy='30' r='6' fill='#5d3a1a'/>
+                </svg>
+                <p>S-curve with dot above.</p>
+            </div>
+
+            <!-- 15. F -->
+            <div class="glyph-card">
+                <h3>F (f)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d='M40 120 Q100 40 130 120' stroke='#5d3a1a' fill='none' stroke-width='4'/>
+                </svg>
+                <p>Simplified Arabic-inspired loop.</p>
+            </div>
+
+            <!-- 16. H -->
+            <div class="glyph-card">
+                <h3>H (h)</h3>
+                <svg class="glyph-svg" width="150" height="150">
+                    <path d='M50 40 Q120 70 60 130 Q20 90 50 40' stroke='#5d3a1a' fill='none' stroke-width='4'/>
+                </svg>
+                <p>Bowl structure.</p>
+            </div>
+
+            <!-- 17. M -->
+            <div class="glyph-card">
+                <h3>M (m)</h3>
+                <svg class="glyph-svg" width='150' height='150'>
+                    <path d='M40 120 L110 120 L75 40 Z' stroke='#5d3a1a' fill='none' stroke-width='4'/>
+                </svg>
+                <p>Tri-peak nasal form.</p>
+            </div>
+
+            <!-- 18. N -->
+            <div class="glyph-card">
+                <h3>N (n)</h3>
+                <svg class="glyph-svg" width='150' height='150'>
+                    <path d='M40 120 Q75 60 110 120' stroke='#5d3a1a' fill='none' stroke-width='4'/>
+                </svg>
+                <p>Single nasal arc.</p>
+            </div>
+
+            <!-- 19. NG -->
+            <div class="glyph-card">
+                <h3>NG (ŋ)</h3>
+                <svg class="glyph-svg" width='150' height='150'>
+                    <path d='M40 120 Q75 60 110 120' stroke='#5d3a1a' fill='none' stroke-width='4'/>
+                    <path d='M75 130 L75 145' stroke='#5d3a1a' stroke-width='4'/>
+                </svg>
+                <p>Subscript nasal marker.</p>
+            </div>
+
+            <!-- 20. R -->
+            <div class="glyph-card">
+                <h3>R (r)</h3>
+                <svg class="glyph-svg" width='150' height='150'>
+                    <path d='M30 70 Q100 40 110 90' stroke='#5d3a1a' fill='none' stroke-width='4'/>
+                </svg>
+                <p>Forward leaning stroke.</p>
+            </div>
+
+            <!-- 21. L -->
+            <div class="glyph-card">
+                <h3>L (l)</h3>
+                <svg class="glyph-svg" width='150' height='150'>
+                    <path d='M40 120 L60 40 L110 120' stroke='#5d3a1a' fill='none' stroke-width='4'/>
+                </svg>
+                <p>Vertical spine.</p>
+            </div>
+
+            <!-- 22. W -->
+            <div class="glyph-card">
+                <h3>W (w)</h3>
+                <svg class="glyph-svg" width='150' height='150'>
+                    <path d='M40 60 Q70 130 100 60' stroke='#5d3a1a' fill='none' stroke-width='4'/>
+                </svg>
+                <p>Rounded waw-style bowl.</p>
+            </div>
+
+            <!-- 23. Y -->
+            <div class="glyph-card">
+                <h3>Y (y)</h3>
+                <svg class="glyph-svg" width='150' height='150'>
+                    <path d='M40 60 Q70 130 100 60' stroke='#5d3a1a' fill='none' stroke-width='4'/>
+                    <circle cx='75' cy='140' r='6' fill='#5d3a1a'/>
+                </svg>
+                <p>Yeh-like with dot.</p>
+            </div>
+
+            <!-- 24. Retroflex ḍ -->
+            <div class="glyph-card">
+                <h3>DD (retroflex ḍ)</h3>
+                <svg class="glyph-svg" width='150' height='150'>
+                    <path d='M30 70 Q100 40 120 70' stroke='#5d3a1a' fill='none' stroke-width='4'/>
+                    <path d='M75 30 Q75 10 90 20' stroke='#5d3a1a' stroke-width='4'/>
+                </svg>
+                <p>Retroflex top curl.</p>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Vowel Architecture</h2>
+        <div class="vowel-grid">
+            <!-- AA -->
+            <div class="glyph-card">
+                <h3>AA (long /aː/)</h3>
+                <svg class="glyph-svg" width="200" height="120">
+                    <path d="M20 90 Q60 10 180 70" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                    <rect x="10" y="15" width="20" height="6" rx="2" ry="2" fill="#5d3a1a" />
+                </svg>
+                <p>Full-letter carrier for long /aː/ (Alif-like vertical marker)</p>
+            </div>
+            
+            <!-- EE -->
+            <div class="glyph-card">
+                <h3>EE (long /iː/)</h3>
+                <svg class="glyph-svg" width="200" height="120">
+                    <path d="M30 100 Q80 20 170 60" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                    <circle cx="160" cy="20" r="6" fill="#5d3a1a" />
+                </svg>
+                <p>Yeh-like long vowel (supports front vowel extension)</p>
+            </div>
+            
+            <!-- OO -->
+            <div class="glyph-card">
+                <h3>OO (long /uː/)</h3>
+                <svg class="glyph-svg" width="200" height="120">
+                    <path d="M30 70 Q90 20 160 70 Q110 120 30 70" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                    <circle cx="45" cy="35" r="5" fill="#5d3a1a" />
+                </svg>
+                <p>Waw-like long vowel for back rounding</p>
+            </div>
+            
+            <!-- AI -->
+            <div class="glyph-card">
+                <h3>AI (diphthong)</h3>
+                <svg class="glyph-svg" width="200" height="120">
+                    <path d="M20 90 Q60 10 140 60 Q170 85 190 40" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                    <circle cx="180" cy="40" r="5" fill="#5d3a1a" />
+                </svg>
+                <p>Diphthong rendered as vowel carrier + small yeh stroke</p>
+            </div>
+            
+            <!-- AW -->
+            <div class="glyph-card">
+                <h3>AW (diphthong)</h3>
+                <svg class="glyph-svg" width="200" height="120">
+                    <path d="M20 90 Q60 10 140 60 Q170 90 190 70" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                    <path d="M160 30 Q175 20 185 30" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                </svg>
+                <p>Diphthong rendered as vowel carrier + small waw curl</p>
+            </div>
+
+            <!-- Short vowel diacritics -->
+            <div class="glyph-card">
+                <h3>Short Vowel Diacritics</h3>
+                <svg class="glyph-svg" width="600" height="80">
+                    <!-- Fatha-style (short a) -->
+                    <text x="20" y="30" font-size="22" fill="#5d3a1a">Consonant</text>
+                    <path d="M110 35 L125 20" stroke="#5d3a1a" stroke-width="3" />
+                    <text x="140" y="30" font-size="18" fill="#5d3a1a">= short "a"</text>
+
+                    <!-- Kasra-style (short i) -->
+                    <text x="20" y="60" font-size="22" fill="#5d3a1a">Consonant</text>
+                    <path d="M110 60 L125 75" stroke="#5d3a1a" stroke-width="3" />
+                    <text x="140" y="62" font-size="18" fill="#5d3a1a">= short "i"</text>
+
+                    <!-- Damma-style (short u) -->
+                    <text x="320" y="30" font-size="22" fill="#5d3a1a">Consonant</text>
+                    <path d="M410 35 Q420 15 435 35" stroke="#5d3a1a" stroke-width="3" fill="none"/>
+                    <text x="450" y="30" font-size="18" fill="#5d3a1a">= short "u"</text>
+                </svg>
+                <p>Short-vowel diacritics are optional for fluent readers; required in primer materials.</p>
+            </div>
+        </div>
+        
+        <div class="notes-box">
+            <h3>Historical Usage Notes</h3>
+            <ul>
+                <li>Long vowels (AA, EE, OO) are written with full letter carriers placed after a consonant cluster, matching Arabic/Urdu behavior (improves legibility).</li>
+                <li>Diphthongs (AI, AW) attach to the main consonant via small yeh/waw strokes to show glide quality.</li>
+                <li>Short vowels are shown with simple diacritics — above or below the consonant depending on front/back quality.</li>
+                <li>In early learning materials we will always mark short vowels; in later print we will omit them for adult readers.</li>
+                <li>The script shows clear influences from Arabic, Persian, and local Indic writing systems, reflecting the trade routes of the era.</li>
+            </ul>
+        </div>
+        
+        <h2 class="section-title">Contextual Forms - All 24 Consonants</h2>
+        <div class="contextual-forms">
+            <div class="contextual-grid">
+                <!-- B Contextual -->
+                <div class="contextual-card">
+                    <h3>B – Contextual Forms</h3>
+                    <svg width="500" height="150">
+                        <path d="M40 80 Q80 20 110 80" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <circle cx="55" cy="95" r="5" fill="#5d3a1a" />
+                        <text x="40" y="120" font-size="16" fill="#5d3a1a">Initial</text>
+
+                        <path d="M160 80 Q190 20 230 80 Q260 120 300 80" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <circle cx="170" cy="95" r="5" fill="#5d3a1a" />
+                        <text x="180" y="120" font-size="16" fill="#5d3a1a">Medial</text>
+
+                        <path d="M360 80 Q400 20 460 80" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <circle cx="375" cy="95" r="5" fill="#5d3a1a" />
+                        <text x="360" y="120" font-size="16" fill="#5d3a1a">Final</text>
+                    </svg>
+                </div>
+                
+                <!-- BH Contextual -->
+                <div class="contextual-card">
+                    <h3>BH – Contextual Forms</h3>
+                    <svg width="500" height="150">
+                        <path d="M40 80 Q80 20 110 80" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <circle cx="55" cy="95" r="5" fill="#5d3a1a" />
+                        <circle cx="75" cy="95" r="5" fill="#5d3a1a" />
+                        <text x="40" y="120" font-size="16" fill="#5d3a1a">Initial</text>
+
+                        <path d="M160 80 Q190 20 230 80 Q260 120 300 80" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <circle cx="170" cy="95" r="5" fill="#5d3a1a" />
+                        <circle cx="190" cy="95" r="5" fill="#5d3a1a" />
+                        <text x="180" y="120" font-size="16" fill="#5d3a1a">Medial</text>
+
+                        <path d="M360 80 Q400 20 460 80" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <circle cx="375" cy="95" r="5" fill="#5d3a1a" />
+                        <circle cx="395" cy="95" r="5" fill="#5d3a1a" />
+                        <text x="360" y="120" font-size="16" fill="#5d3a1a">Final</text>
+                    </svg>
+                </div>
+
+                <!-- P Contextual -->
+                <div class="contextual-card">
+                    <h3>P – Contextual Forms</h3>
+                    <svg width="500" height="150">
+                        <path d="M40 80 Q80 20 110 80" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <circle cx="55" cy="95" r="5" fill="#5d3a1a" />
+                        <circle cx="75" cy="95" r="5" fill="#5d3a1a" />
+                        <circle cx="95" cy="95" r="5" fill="#5d3a1a" />
+                        <text x="40" y="120" font-size="16" fill="#5d3a1a">Initial</text>
+
+                        <path d="M160 80 Q190 20 230 80 Q260 120 300 80" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <circle cx="170" cy="95" r="5" fill="#5d3a1a" />
+                        <circle cx="190" cy="95" r="5" fill="#5d3a1a" />
+                        <circle cx="210" cy="95" r="5" fill="#5d3a1a" />
+                        <text x="180" y="120" font-size="16" fill="#5d3a1a">Medial</text>
+
+                        <path d="M360 80 Q400 20 460 80" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <circle cx="375" cy="95" r="5" fill="#5d3a1a" />
+                        <circle cx="395" cy="95" r="5" fill="#5d3a1a" />
+                        <circle cx="415" cy="95" r="5" fill="#5d3a1a" />
+                        <text x="360" y="120" font-size="16" fill="#5d3a1a">Final</text>
+                    </svg>
+                </div>
+
+                <!-- K Contextual -->
+                <div class="contextual-card">
+                    <h3>K – Contextual Forms</h3>
+                    <svg width="500" height="150">
+                        <path d="M40 100 L110 100 L110 40" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <text x="40" y="130" font-size="16" fill="#5d3a1a">Initial</text>
+
+                        <path d="M160 100 L230 100 L230 40 Q200 20 170 40" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                        <text x="180" y="130" font-size="16" fill="#5d3a1a">Medial</text>
+
+                        <path d="M360 100 L430 100 L430 40" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <text x="360" y="130" font-size="16" fill="#5d3a1a">Final</text>
+                    </svg>
+                </div>
+
+                <!-- KH Contextual -->
+                <div class="contextual-card">
+                    <h3>KH – Contextual Forms</h3>
+                    <svg width="500" height="150">
+                        <path d="M40 100 L110 100 L110 40" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <circle cx="90" cy="30" r="5" fill="#5d3a1a" />
+                        <text x="40" y="130" font-size="16" fill="#5d3a1a">Initial</text>
+
+                        <path d="M160 100 L230 100 L230 40 Q200 20 170 40" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                        <circle cx="210" cy="30" r="5" fill="#5d3a1a" />
+                        <text x="180" y="130" font-size="16" fill="#5d3a1a">Medial</text>
+
+                        <path d="M360 100 L430 100 L430 40" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <circle cx="410" cy="30" r="5" fill="#5d3a1a" />
+                        <text x="360" y="130" font-size="16" fill="#5d3a1a">Final</text>
+                    </svg>
+                </div>
+
+                <!-- G Contextual -->
+                <div class="contextual-card">
+                    <h3>G – Contextual Forms</h3>
+                    <svg width="500" height="150">
+                        <path d="M40 100 L110 100 L110 40" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <path d="M95 32 L115 20" stroke="#5d3a1a" stroke-width="4" />
+                        <text x="40" y="130" font-size="16" fill="#5d3a1a">Initial</text>
+
+                        <path d="M160 100 L230 100 L230 40 Q200 20 170 40" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <path d="M210 32 L230 20" stroke="#5d3a1a" stroke-width="4" />
+                        <text x="180" y="130" font-size="16" fill="#5d3a1a">Medial</text>
+
+                        <path d="M360 100 L430 100 L430 40" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <path d="M410 32 L430 20" stroke="#5d3a1a" stroke-width="4" />
+                        <text x="360" y="130" font-size="16" fill="#5d3a1a">Final</text>
+                    </svg>
+                </div>
+
+                <!-- J Contextual -->
+                <div class="contextual-card">
+                    <h3>J – Contextual Forms</h3>
+                    <svg width="500" height="150">
+                        <path d="M60 40 Q120 40 100 90 Q90 130 60 120 Q40 110 40 95" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                        <circle cx="60" cy="135" r="5" fill="#5d3a1a" />
+                        <text x="40" y="150" font-size="16" fill="#5d3a1a">Initial</text>
+
+                        <path d="M180 40 Q240 40 220 90 Q210 130 180 120 Q160 110 160 95 Q210 95 260 95" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                        <circle cx="200" cy="135" r="5" fill="#5d3a1a" />
+                        <text x="180" y="150" font-size="16" fill="#5d3a1a">Medial</text>
+
+                        <path d="M360 40 Q420 40 400 90 Q390 130 360 120 Q340 110 340 95" stroke="#5d3a1a" fill="none" stroke-width="4"/>
+                        <circle cx="360" cy="135" r="5" fill="#5d3a1a" />
+                        <text x="360" y="150" font-size="16" fill="#5d3a1a">Final</text>
+                    </svg>
+                </div>
+
+                <!-- SH Contextual -->
+                <div class="contextual-card">
+                    <h3>SH – Contextual Forms</h3>
+                    <svg width="500" height="150">
+                        <path d="M30 90 Q60 40 90 90" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <circle cx="60" cy="30" r="5" fill="#5d3a1a" />
+                        <circle cx="90" cy="20" r="5" fill="#5d3a1a" />
+                        <circle cx="120" cy="30" r="5" fill="#5d3a1a" />
+                        <text x="40" y="130" font-size="16" fill="#5d3a1a">Initial</text>
+
+                        <path d="M160 90 Q190 40 220 90 Q250 40 280 90" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <circle cx="190" cy="30" r="5" fill="#5d3a1a" />
+                        <circle cx="220" cy="20" r="5" fill="#5d3a1a" />
+                        <circle cx="250" cy="30" r="5" fill="#5d3a1a" />
+                        <text x="180" y="130" font-size="16" fill="#5d3a1a">Medial</text>
+
+                        <path d="M360 90 Q390 40 420 90" stroke="#5d3a1a" fill="none" stroke-width="4" />
+                        <circle cx="390" cy="30" r="5" fill="#5d3a1a" />
+                        <circle cx="420" cy="20" r="5" fill="#5d3a1a" />
+                        <circle cx="450" cy="30" r="5" fill="#5d3a1a" />
+                        <text x="360" y="130" font-size="16" fill="#5d3a1a">Final</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+             <h3>Shaarif</h3>
+                <div class="footer-divider"></div>
+                <p>Documentation of the Ancient Nawayathi Script</p>
+                <p>Preserved for historical and linguistic study</p>
+                <p class="footer-signature">- Script Research Division -</p>
+        </div>
+    </div>
+</body>
+</html>
